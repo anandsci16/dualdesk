@@ -95,19 +95,30 @@ static int ddLocked(void) {
 	return locked;
 }
 
-// Clipboard via AppKit (text only).
-static long ddClipSeq(void) { return (long)[[NSPasteboard generalPasteboard] changeCount]; }
+// Clipboard via AppKit (text only). Each call is wrapped in its own autorelease
+// pool because these run on Go goroutines, which have no pool of their own.
+static long ddClipSeq(void) {
+	long n = 0;
+	@autoreleasepool { n = (long)[[NSPasteboard generalPasteboard] changeCount]; }
+	return n;
+}
 static char *ddClipGet(void) {
-	NSString *s = [[NSPasteboard generalPasteboard] stringForType:NSPasteboardTypeString];
-	if (!s) return NULL;
-	const char *c = [s UTF8String];
-	return c ? strdup(c) : NULL;
+	char *out = NULL;
+	@autoreleasepool {
+		NSString *s = [[NSPasteboard generalPasteboard] stringForType:NSPasteboardTypeString];
+		if (s) {
+			const char *c = [s UTF8String];
+			if (c) out = strdup(c);
+		}
+	}
+	return out;
 }
 static void ddClipSet(const char *s) {
-	NSPasteboard *pb = [NSPasteboard generalPasteboard];
-	[pb clearContents];
-	NSString *v = [NSString stringWithUTF8String:s];
-	if (v) [pb setString:v forType:NSPasteboardTypeString];
+	@autoreleasepool {
+		NSPasteboard *pb = [NSPasteboard generalPasteboard];
+		NSString *v = [NSString stringWithUTF8String:s];
+		if (v) { [pb clearContents]; [pb setString:v forType:NSPasteboardTypeString]; }
+	}
 }
 */
 import "C"

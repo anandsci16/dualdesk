@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DualDesk</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <section class="me" aria-label="This PC">
+    <div class="brand"><img src="icon.svg" alt="" width="26" height="26"><span>DualDesk</span></div>
+    <label class="lbl" for="name">This PC</label>
+    <input id="name" class="name" maxlength="40" spellcheck="false" aria-label="Name of this PC">
+    <div id="addrs"></div>
+    <div class="codebox">
+      <div class="lbl">Code to connect here</div>
+      <div id="code" class="code"></div>
+      <div class="row">
+        <button id="copy">Copy</button><button id="newcode">New code</button><button id="owncode">Choose my own</button>
+      </div>
+      <form id="codeform" class="row" hidden><input id="codein" minlength="6" maxlength="40" placeholder="At least 6 letters or numbers" autocomplete="off"><button class="pri">Save</button></form>
+      <p id="codeerr" class="err" hidden></p>
+    </div>
+    <button id="phone">Connect from iPhone or Android</button>
+    <label class="sw"><input type="checkbox" id="hosting"><span></span>Let others connect to this PC</label>
+    <label class="sw"><input type="checkbox" id="autostart"><span></span><span id="autostartlbl">Start when I sign in to Windows</span></label>
+    <div id="sessions"></div>
+    <p class="bg" id="bgnote">Closing this window keeps DualDesk running in the background so others can still connect.</p>
+    <div class="foot"><button id="folder" class="link">Received files</button></div>
+  </section>
+  <section class="them" aria-label="Other PCs">
+    <header><h1>Connect to a PC</h1><button id="scan">Search again</button></header>
+    <div id="devices"></div>
+    <form id="manual" class="row"><input id="ip" placeholder="Or type an address, like 192.168.1.20" autocomplete="off" spellcheck="false"><button>Connect</button></form>
+    <details id="help"><summary>A PC is not showing up?</summary>
+      <ol>
+        <li>Open DualDesk on that PC too, and wait about 20 seconds.</li>
+        <li>Check that both PCs use the same router. Guest Wi-Fi usually keeps devices apart.</li>
+        <li>If your computer asks about network access, Allow is best, but Cancel should work too.</li>
+        <li id="fwli">Still nothing? <button id="fw" class="link">Add a firewall permission</button> on both computers. Only this step needs an administrator (Windows only).</li>
+      </ol>
+    </details>
+  </section>
+</main>
+
+<main id="view" hidden>
+  <div id="stage" tabindex="0"><canvas id="cv" width="16" height="9"></canvas><div id="ghost" hidden></div></div>
+  <div id="bar">
+    <span id="stat"></span>
+    <button id="bctl" class="ctl">Take control</button>
+    <button id="bfull">Full screen</button>
+    <span id="screens"></span>
+    <button id="bfit">Actual size</button>
+    <select id="mode" aria-label="Picture"><option value="auto">Auto picture</option><option value="sharp">Sharpest</option><option value="fast">Fastest</option></select>
+    <select id="keys" aria-label="Send keys"></select>
+    <button id="bsend">Send files</button><button id="bget">Get files</button>
+    <button id="bclip" aria-pressed="true">Clipboard on</button>
+    <button id="bend" class="end">Disconnect</button>
+  </div>
+  <button id="tab" aria-label="Show controls"></button>
+  <div id="note" hidden></div>
+  <div id="xfer" hidden></div>
+  <input type="file" id="file" multiple hidden>
+</main>
+
+<div id="qrbox" class="over" hidden role="dialog" aria-modal="true" aria-labelledby="qt">
+  <div class="card">
+    <h2 id="qt">Connect from your phone</h2>
+    <p>Point the phone's camera at this code and open the link. Nothing to install.</p>
+    <div id="qrnet" class="row"></div>
+    <div id="qr"></div>
+    <p id="qrhint"></p>
+    <details><summary>The page doesn't open on the phone?</summary><ol>
+      <li>Put the phone on the same Wi-Fi, not guest Wi-Fi or mobile data.</li>
+      <li>Try the other network above, if there is one.</li>
+      <li id="qrfw">A phone browser needs Windows Firewall to let DualDesk in. <button id="fw2" class="link">Allow it once</button> (asks for an administrator).</li>
+    </ol></details>
+    <p>Anyone with this code can open this PC. "New QR code" cuts off every phone.</p>
+    <div class="row"><button id="qrclose" class="pri">Done</button><button id="qrnew">New QR code</button><button id="qrcopy">Copy link</button></div>
+  </div>
+</div>
+<div id="over" class="over" hidden role="dialog" aria-modal="true" aria-labelledby="ot">
+  <div class="card">
+    <h2 id="ot"></h2><p id="op"></p><div id="omatch" class="code" hidden></div>
+    <form id="oform" hidden>
+      <input id="ocode" class="code" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Code">
+      <label class="sw"><input type="checkbox" id="orem" checked><span></span>Remember on this PC</label>
+      <p id="oerr" class="err" hidden></p>
+      <div class="row"><button class="pri">Connect</button><button type="button" id="oask">Ask them to allow it</button></div>
+    </form>
+    <div class="row"><button id="oretry" class="pri" hidden>Try again</button><button id="ocancel">Cancel</button></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body></html>

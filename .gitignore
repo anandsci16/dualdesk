@@ -1,0 +1,8 @@
+/out/
+/t/
+/in/
+/dd
+*.exe
+*.app/
+res/app.res
+/tmp/

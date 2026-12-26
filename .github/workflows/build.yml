@@ -1,0 +1,37 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Vet (darwin, cgo)
+        run: go vet .
+      - name: Build DualDesk.app (universal)
+        run: bash build-mac.sh
+      - name: Zip
+        run: ditto -c -k --sequesterRsrc --keepParent DualDesk.app DualDesk-mac.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DualDesk-mac
+          path: DualDesk-mac.zip
+
+  windows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build DualDesk.exe
+        run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui -s -w" -o DualDesk.exe .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DualDesk-windows
+          path: DualDesk.exe

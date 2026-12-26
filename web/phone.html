@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#16201d">
+<title>DualDesk</title><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0a0d0c;color:#eef3f0;font:16px/1.4 system-ui,-apple-system,Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#app{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column}
+#stage{flex:1;position:relative;overflow:hidden;touch-action:none;min-height:0}
+canvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#dot{position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;background:#f0a020;border:2px solid #fff;pointer-events:none}
+#bar,#keys{display:flex;gap:7px;padding:8px;background:#16201d;overflow-x:auto;flex:none}
+#bar{padding-bottom:max(8px,env(safe-area-inset-bottom));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+button{font:inherit;color:inherit;background:#26332e;border:1px solid #3d4f48;border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;white-space:nowrap;flex:none}
+button[aria-pressed=true]{border-color:#7fd0ae;box-shadow:inset 0 0 0 1px #7fd0ae}
+.main{background:#e9f0ec;color:#14221d;font-weight:600}.main[aria-pressed=true]{background:#26332e;color:#eef3f0}
+#type{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:.01;border:0;padding:0;font-size:16px}
+#msg{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:30px;text-align:center;background:#0a0d0ccc}
+#msg b{font-size:20px}#msg p{margin:0;color:#b9c7c0;max-width:32ch}
+#tip{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#16201df2;border:1px solid #3d4f48;border-radius:10px;padding:9px 14px;width:max-content;max-width:92vw;text-align:center;pointer-events:none}
+</style></head>
+<body><div id="app">
+<div id="stage"><canvas id="cv" width="16" height="9"></canvas><div id="dot" hidden></div><div id="tip" hidden></div>
+<div id="msg"><b id="mt">Connecting…</b><p id="mp"></p><button id="retry" class="main" hidden>Reconnect</button></div></div>
+<div id="keys" hidden></div>
+<div id="bar"><button id="ctl" class="main" aria-pressed="false">Control</button><button id="kb" hidden>Keyboard</button><button id="fit">Fit</button><span id="scr" style="display:contents"></span><button id="qual" aria-pressed="false">Data saver</button><button id="fs" hidden>Full screen</button></div>
+</div><textarea id="type" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Type on the PC" tabindex="-1"></textarea>
+<script src="phone.js"></script></body></html>
